@@ -1,0 +1,953 @@
+ index.html 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAPER TECH | Tecnologia do Cigarro Eletrônico</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030b18;
+    color: #eaf5ff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+/* MENU */
+
+header {
+    background: rgba(3, 15, 32, 0.96);
+    border-bottom: 1px solid #087fbc;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #27c5ff;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #eaf5ff;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #20c5ff;
+}
+
+/* INÍCIO */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background:
+    radial-gradient(circle at 75% 45%, #07528b 0%, transparent 35%),
+    linear-gradient(120deg, #020b18, #092746, #03101e);
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #20c5ff;
+}
+
+.hero p {
+    color: #c5d9e9;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #09aeea;
+    color: #001525;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #70dcff;
+    transform: translateY(-3px);
+}
+
+/* ILUSTRAÇÃO PRINCIPAL */
+
+.hero-art {
+    width: 330px;
+    min-width: 220px;
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #159bd9;
+    border-radius: 50%;
+    background: radial-gradient(circle, #124d78, #04152b 70%);
+    box-shadow: 0 0 50px #078bd855;
+}
+
+.hero-art svg {
+    width: 65%;
+    filter: drop-shadow(0 0 12px #14baff);
+}
+
+/* SEÇÕES */
+
+section {
+    padding: 85px 8%;
+    scroll-margin-top: 80px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    color: #24c5ff;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: #a9c1d5;
+}
+
+.content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.text-box {
+    background: linear-gradient(145deg, #0b223c, #061426);
+    border: 1px solid #126da0;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.text-box h3 {
+    color: #35c8ff;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.text-box p {
+    color: #c8d9e8;
+    margin-bottom: 12px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #0a1c31;
+    border: 1px solid #126b9a;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #24c5ff;
+    box-shadow: 0 0 20px #009ddd33;
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #29c5ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #b8cede;
+}
+
+/* DIAGRAMA */
+
+.diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.step {
+    background: #0c3150;
+    border: 1px solid #19b9f5;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 150px;
+}
+
+.arrow {
+    color: #28c8ff;
+    font-size: 28px;
+}
+
+/* IMAGENS SVG */
+
+.illustration {
+    text-align: center;
+    margin: 30px auto;
+}
+
+.illustration svg {
+    max-width: 100%;
+    width: 500px;
+    height: auto;
+    filter: drop-shadow(0 0 12px #078dcc44);
+}
+
+/* AVISO */
+
+.warning {
+    background: #281d20;
+    border-left: 5px solid #ff6470;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.warning h3 {
+    color: #ff858c;
+    margin-bottom: 10px;
+}
+
+/* CURIOSIDADES */
+
+.fact {
+    background: linear-gradient(120deg, #06345a, #0b1d35);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #14aee8;
+    margin-top: 30px;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #020812;
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid #126b9a;
+    color: #91b3cc;
+}
+
+footer strong {
+    color: #20c5ff;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 6%;
+    }
+
+    .hero-art {
+        width: 230px;
+        height: 230px;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VAPER TECH</div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">O que é?</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#liquidos">Líquidos</a>
+        <a href="#riscos">Riscos</a>
+        <a href="#conclusao">Conclusão</a>
+    </nav>
+</header>
+
+<!-- INÍCIO -->
+
+<div class="hero" id="inicio">
+
+    <div class="hero-text">
+        <h1>VAPER:<br>
+        <span>A tecnologia por trás do cigarro eletrônico</span></h1>
+
+        <p>
+        Descubra como funciona o cigarro eletrônico,
+        quais tecnologias estão presentes em seu interior,
+        como seus componentes trabalham e quais são
+        os impactos desse dispositivo na saúde.
+        </p>
+
+        <a href="#sobre" class="btn">EXPLORAR CONTEÚDO ↓</a>
+    </div>
+
+    <div class="hero-art">
+        <!-- Ilustração original em SVG -->
+        <svg viewBox="0 0 200 300" fill="none">
+            <rect x="65" y="65" width="70" height="200"
+            rx="17" fill="#142f4d" stroke="#21c6ff" stroke-width="4"/>
+            <rect x="73" y="35" width="54" height="40"
+            rx="9" fill="#8ab8d5" stroke="#21c6ff" stroke-width="3"/>
+            <rect x="78" y="110" width="44" height="65"
+            rx="7" fill="#087bb5"/>
+            <rect x="82" y="190" width="36" height="55"
+            rx="5" fill="#09233c" stroke="#20c5ff"/>
+            <circle cx="100" cy="90" r="8" fill="#24c5ff"/>
+            <path d="M90 25 Q55 0 85 0 M115 20 Q150 -5 120 -25"
+            stroke="#5bd4ff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M85 15 Q60 -10 80 -30 M120 5 Q145 -20 125 -40"
+            stroke="#5bd4ff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+</div>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+<div class="content">
+
+    <div class="section-title">
+        <h2>O que é um Vaper?</h2>
+        <p>Entendendo o funcionamento dos cigarros eletrônicos</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Definição e funcionamento</h3>
+
+        <p>
+        O cigarro eletrônico, também conhecido como vape,
+        é um dispositivo eletrônico que utiliza energia
+        elétrica para aquecer um líquido presente em um
+        reservatório.
+        </p>
+
+        <p>
+        Esse aquecimento gera um aerossol, que pode ser
+        inalado pelo usuário. Diferentemente do cigarro
+        convencional, não ocorre a queima direta de tabaco
+        para produzir fumaça.
+        </p>
+
+        <p>
+        Apesar de utilizar tecnologia eletrônica moderna,
+        o dispositivo não é inofensivo. Seu aerossol pode
+        conter nicotina, partículas e outras substâncias
+        potencialmente prejudiciais.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">⚡</div>
+            <h3>Energia elétrica</h3>
+            <p>Utiliza uma bateria recarregável para fornecer
+            energia aos componentes eletrônicos.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌡️</div>
+            <h3>Aquecimento</h3>
+            <p>Uma resistência transforma energia elétrica
+            em energia térmica.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💨</div>
+            <h3>Aerossol</h3>
+            <p>O aquecimento do líquido produz partículas
+            suspensas no ar, formando um aerossol.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- TECNOLOGIA -->
+
+<section id="tecnologia">
+<div class="content">
+
+    <div class="section-title">
+        <h2>A Tecnologia por Trás do Vaper</h2>
+        <p>Uma combinação de eletrônica, química e física</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Como a tecnologia funciona?</h3>
+
+        <p>
+        O funcionamento do cigarro eletrônico envolve
+        diferentes sistemas tecnológicos que trabalham
+        em conjunto. A bateria fornece energia, o circuito
+        eletrônico controla o funcionamento e a resistência
+        converte energia elétrica em calor.
+        </p>
+
+        <p>
+        Quando o usuário ativa o dispositivo, o sistema
+        elétrico pode alimentar a resistência, que aquece
+        o material absorvente contendo o líquido.
+        Esse processo gera um aerossol.
+        </p>
+    </div>
+
+    <h3 style="text-align:center;color:#28c5ff;">
+        Etapas do funcionamento
+    </h3>
+
+    <div class="diagram">
+        <div class="step">
+            <h3>01</h3>
+            <p>Bateria fornece energia</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+            <h3>02</h3>
+            <p>Circuito controla o sistema</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+            <h3>03</h3>
+            <p>Resistência gera calor</p>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="step">
+            <h3>04</h3>
+            <p>Líquido forma aerossol</p>
+        </div>
+    </div>
+
+    <div class="text-box">
+        <h3>O papel da eletrônica</h3>
+
+        <p>
+        Muitos modelos utilizam circuitos eletrônicos
+        responsáveis por monitorar a alimentação elétrica,
+        controlar a potência e implementar proteções
+        contra determinadas falhas.
+        </p>
+
+        <p>
+        Alguns aparelhos possuem sensores de fluxo de ar,
+        botões, indicadores luminosos e pequenos
+        microcontroladores.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- COMPONENTES -->
+
+<section id="componentes">
+<div class="content">
+
+    <div class="section-title">
+        <h2>Componentes Internos</h2>
+        <p>Conheça as peças que formam um cigarro eletrônico</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🔋</div>
+            <h3>Bateria</h3>
+            <p>
+            Geralmente utiliza uma célula recarregável
+            de íons de lítio. Sua função é armazenar energia
+            química e disponibilizar energia elétrica
+            para o funcionamento do aparelho.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🖥️</div>
+            <h3>Chip eletrônico</h3>
+            <p>
+            O circuito de controle pode monitorar
+            a potência, a ativação do aparelho e
+            algumas condições de segurança.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">♨️</div>
+            <h3>Resistência</h3>
+            <p>
+            É um elemento condutor que apresenta
+            resistência à passagem da corrente elétrica,
+            convertendo parte da energia em calor.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧪</div>
+            <h3>Reservatório</h3>
+            <p>
+            Armazena o líquido utilizado pelo dispositivo.
+            Dependendo do modelo, pode ser um tanque
+            ou um cartucho.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧵</div>
+            <h3>Material absorvente</h3>
+            <p>
+            Em muitos modelos, um material poroso,
+            como algodão, mantém o líquido em contato
+            com a região de aquecimento.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌬️</div>
+            <h3>Sensor de fluxo de ar</h3>
+            <p>
+            Alguns aparelhos utilizam sensores que
+            identificam a passagem de ar para ativar
+            o sistema eletrônico.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="illustration">
+        <svg viewBox="0 0 500 280" fill="none">
+            <rect x="185" y="20" width="130" height="235"
+            rx="20" stroke="#21c5ff" stroke-width="4"
+            fill="#0c2944"/>
+            <rect x="200" y="35" width="100" height="55"
+            rx="8" fill="#1a8bc4"/>
+            <rect x="200" y="105" width="100" height="65"
+            rx="8" fill="#183956" stroke="#42caff"/>
+            <rect x="200" y="185" width="100" height="55"
+            rx="8" fill="#075a88"/>
+            <path d="M315 60 H390 M315 135 H390 M315 210 H390"
+            stroke="#27c9ff" stroke-width="2"/>
+            <path d="M185 60 H110 M185 135 H110"
+            stroke="#27c9ff" stroke-width="2"/>
+            <g fill="#bceeff" font-size="14">
+                <text x="395" y="65">Tanque</text>
+                <text x="395" y="140">Circuito</text>
+                <text x="395" y="215">Bateria</text>
+                <text x="15" y="65">Bocal</text>
+                <text x="15" y="140">Resistência</text>
+            </g>
+        </svg>
+    </div>
+
+</div>
+</section>
+
+<!-- LIQUIDOS -->
+
+<section id="liquidos">
+<div class="content">
+
+    <div class="section-title">
+        <h2>A Química dos Líquidos</h2>
+        <p>O que existe dentro dos chamados e-líquidos?</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Composição química</h3>
+
+        <p>
+        Os líquidos utilizados em cigarros eletrônicos
+        podem conter diferentes substâncias químicas.
+        A composição varia conforme o produto e o fabricante.
+        </p>
+
+        <p>
+        Dois componentes frequentemente encontrados
+        são o propilenoglicol (PG) e a glicerina vegetal (VG).
+        Eles funcionam como veículos para outros ingredientes.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🧬</div>
+            <h3>Propilenoglicol</h3>
+            <p>
+            Substância utilizada como veículo de ingredientes
+            e que influencia as propriedades do aerossol.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>Glicerina vegetal</h3>
+            <p>
+            Composto que pode contribuir para a formação
+            de um aerossol visualmente mais denso.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚠️</div>
+            <h3>Nicotina</h3>
+            <p>
+            Substância psicoativa que pode causar
+            dependência e afetar o sistema cardiovascular.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧫</div>
+            <h3>Aromatizantes</h3>
+            <p>
+            Compostos utilizados para produzir diferentes
+            sabores. Sua inalação não significa que sejam
+            seguros para os pulmões.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- TIPOS -->
+
+<section id="tipos">
+<div class="content">
+
+    <div class="section-title">
+        <h2>Tipos de Cigarros Eletrônicos</h2>
+        <p>Existem diferentes formatos e arquiteturas</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🔹</div>
+            <h3>Descartáveis</h3>
+            <p>
+            Dispositivos geralmente vendidos como unidades
+            fechadas, com bateria e reservatório integrados.
+            Seu descarte inadequado pode gerar resíduos
+            eletrônicos e químicos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Pod System</h3>
+            <p>
+            Modelos compactos que utilizam cartuchos
+            ou reservatórios específicos e uma estrutura
+            eletrônica reduzida.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Mod Box</h3>
+            <p>
+            Dispositivos maiores, que podem oferecer
+            ajustes eletrônicos e diferentes configurações
+            de funcionamento.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Modelos recarregáveis</h3>
+            <p>
+            Equipamentos que permitem recarregar a bateria
+            e, dependendo do projeto, reabastecer o reservatório.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- RISCOS -->
+
+<section id="riscos">
+<div class="content">
+
+    <div class="section-title">
+        <h2>Riscos e Impactos na Saúde</h2>
+        <p>A tecnologia também precisa ser analisada pelo ponto de vista científico</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Os cigarros eletrônicos são seguros?</h3>
+
+        <p>
+        Não. Apesar de não utilizarem a combustão tradicional
+        do tabaco, os cigarros eletrônicos podem liberar
+        substâncias prejudiciais à saúde.
+        </p>
+
+        <p>
+        A composição do aerossol pode incluir nicotina,
+        partículas ultrafinas, compostos orgânicos voláteis
+        e metais provenientes de componentes do aparelho.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🫁</div>
+            <h3>Sistema respiratório</h3>
+            <p>
+            A inalação do aerossol pode provocar irritação
+            e exposição pulmonar a substâncias químicas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h3>Sistema cardiovascular</h3>
+            <p>
+            A nicotina pode elevar a frequência cardíaca
+            e a pressão arterial.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Sistema nervoso</h3>
+            <p>
+            A nicotina causa dependência e pode prejudicar
+            o desenvolvimento cerebral de adolescentes.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔬</div>
+            <h3>Efeitos a longo prazo</h3>
+            <p>
+            Os efeitos de muitos produtos e padrões
+            de exposição ainda estão sendo estudados.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="warning">
+        <h3>⚠️ Atenção: informação importante</h3>
+        <p>
+        Cigarros eletrônicos não são produtos inofensivos.
+        A ausência de combustão não significa ausência
+        de riscos. Crianças, adolescentes, gestantes
+        e pessoas que não fumam devem evitar a exposição.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- CURIOSIDADES -->
+
+<section id="curiosidades">
+<div class="content">
+
+    <div class="section-title">
+        <h2>Curiosidades Tecnológicas</h2>
+        <p>Aspectos interessantes da engenharia dos dispositivos</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🔋</div>
+            <h3>Baterias de lítio</h3>
+            <p>
+            A tecnologia de íons de lítio também é utilizada
+            em celulares, notebooks e outros equipamentos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌡️</div>
+            <h3>Resistência elétrica</h3>
+            <p>
+            O aquecimento ocorre devido ao efeito Joule,
+            fenômeno no qual a corrente elétrica produz calor
+            ao atravessar um material resistivo.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Microeletrônica</h3>
+            <p>
+            Alguns modelos possuem circuitos integrados
+            capazes de monitorar diferentes condições
+            de funcionamento.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="fact">
+        <h3 style="color:#2ccaff;">Você sabia?</h3>
+        <p>
+        O princípio do aquecimento por resistência elétrica
+        não é exclusivo dos cigarros eletrônicos.
+        Ele também está presente em chuveiros elétricos,
+        aquecedores e diversos equipamentos industriais.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- CONCLUSÃO -->
+
+<section id="conclusao">
+<div class="content">
+
+    <div class="section-title">
+        <h2>Conclusão</h2>
+        <p>O que aprendemos sobre essa tecnologia?</p>
+    </div>
+
+    <div class="text-box">
+        <h3>Eletrônica, química e saúde</h3>
+
+        <p>
+        Os cigarros eletrônicos representam a integração
+        de diferentes áreas da tecnologia, incluindo
+        eletrônica, armazenamento de energia, sensores,
+        transferência de calor e química.
+        </p>
+
+        <p>
+        Seu funcionamento demonstra como componentes
+        relativamente pequenos podem trabalhar juntos
+        para realizar um processo físico complexo.
+        </p>
+
+        <p>
+        Entretanto, compreender a tecnologia também
+        significa reconhecer seus riscos e suas limitações.
+        A inovação de um dispositivo não significa que
+        ele seja seguro para a saúde.
+        </p>
+
+        <p>
+        Estudar esse assunto permite entender melhor
+        a engenharia presente nos produtos eletrônicos
+        e a importância da ciência na avaliação
+        de seus impactos.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<footer>
+    <div class="logo">VAPER TECH</div>
+
+    <p>
+    Tecnologia, ciência e informação.
+    </p>
+
+    <p>
+    Projeto educacional sobre a tecnologia dos cigarros eletrônicos.
+    </p>
+
+    <p style="margin-top:15px;">
+    © 2026 Vaper Tech | Todos os direitos reservados.
+    </p>
+</footer>
+
+</body>
+</html>
+
